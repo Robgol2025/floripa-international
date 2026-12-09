@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: 22
       - run: npx --yes supabase@3.5.0 link --project-ref "$PROJECT_REF"
-      - run: npx --yes supabase@3.5.0 db push --include-all
+      - run: npx --yes supabase@3.5.0 db push --linked --include-all --yes
