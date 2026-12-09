@@ -13,7 +13,7 @@ export default function Header() {
       <div className="wrap flex min-h-[76px] items-center justify-between gap-6">
         <Link href="/en" aria-label="Floripa International, home" className="flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo.svg" alt="Floripa International" width={184} height={48} className="h-12 w-[184px]" />
+          <img src="/brand/logo.svg" alt="Floripa International" width={168} height={56} className="h-14 w-[168px]" />
         </Link>
         <nav aria-label="Main" className="hidden gap-7 text-sm lg:flex">
           {nav.map((n) => {
