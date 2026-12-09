@@ -42,7 +42,7 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="relative h-[min(760px,88vh)] min-h-[600px] overflow-hidden bg-blue">
-        <Image src={images.hero} alt="Aerial view of the south of Florianópolis island" fill priority className="object-cover" sizes="100vw" />
+        <Image src="/hero-campeche.jpg" alt="Swell lines rolling into Campeche beach, with Ilha do Campeche behind" fill priority className="object-cover" sizes="100vw" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,46,79,.15)_30%,rgba(10,46,79,.85)_100%)]" />
         <div className="wrap relative flex h-full flex-col justify-end pb-10 text-sand">
           <p className="eyebrow mb-3 !text-green-light">Florianópolis · South &amp; East of the island</p>
