@@ -1,9 +1,9 @@
 export const nav = [
   { href: "/en/real-estate", label: "Real Estate" },
   { href: "/en/concierge", label: "Concierge" },
+  { href: "/en/wellness", label: "Wellness" },
   { href: "/en/guides", label: "Practical Guides" },
   { href: "/en#live", label: "Live Floripa" },
-  { href: "/en#guide", label: "Verified Guide" },
 ];
 
 const number = process.env.NEXT_PUBLIC_WHATSAPP ?? "";

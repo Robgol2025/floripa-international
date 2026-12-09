@@ -169,6 +169,21 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* WELLNESS */}
+      <section className="wrap pb-24">
+        <div className="grid overflow-hidden rounded-md bg-blue text-sand md:grid-cols-2">
+          <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
+            <p className="eyebrow !text-green-light">Wellness</p>
+            <h2 className="font-display text-4xl leading-[1.05] md:text-[48px]">Your health, looked after. In English, on island time.</h2>
+            <p className="leading-relaxed text-mist-blue">A doctor who knows you, a nutritionist who takes you to the market, sunrise yoga and massage at home. Start with an arrival health check-in.</p>
+            <Link href="/en/wellness" className="btn btn-green self-start">Explore wellness</Link>
+          </div>
+          <div className="relative min-h-[320px]">
+            <Image src={images.beachSwim} alt="Morning on the beach" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+          </div>
+        </div>
+      </section>
+
       {/* VERIFIED GUIDE */}
       <section id="guide" className="scroll-mt-20 bg-sky py-24">
         <div className="wrap">
