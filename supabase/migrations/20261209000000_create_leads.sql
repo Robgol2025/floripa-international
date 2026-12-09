@@ -1,4 +1,4 @@
-create table public.leads (
+create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   code text unique not null default ('FI-' || to_char(now(), 'YYYY') || '-' || lpad((floor(random()*100000))::int::text, 5, '0')),
   created_at timestamptz not null default now(),
@@ -17,6 +17,7 @@ create table public.leads (
 
 alter table public.leads enable row level security;
 
+drop policy if exists "Visitors can submit leads" on public.leads;
 create policy "Visitors can submit leads"
   on public.leads for insert
   to anon, authenticated
