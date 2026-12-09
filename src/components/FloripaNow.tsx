@@ -50,7 +50,7 @@ export async function LiveFloripa() {
           ))}
           <div className="flex flex-col gap-2.5 rounded-md bg-blue p-7 text-sand">
             <p className="eyebrow !text-green-light">Tennis &amp; training</p>
-            <p className="font-display text-[44px] leading-none">Felipe Reis</p>
+            <p className="font-display text-[44px] leading-none">Private coach</p>
             <p className="text-[15px] text-mist-blue">Private tennis and connected training on the island. Slots this week.</p>
             <Link href="/en/concierge#request" className="btn btn-light mt-auto self-start !border-green-light !text-green-light hover:!text-ink">See times</Link>
           </div>

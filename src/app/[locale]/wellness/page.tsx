@@ -21,7 +21,7 @@ const mindBody = [
   { t: "Yoga at sunrise", d: "Private classes at home, on the beach or on the Campeche dunes as the sun comes up.", img: images.beachSwim },
   { t: "Meditation and breath", d: "One to one or for the family, in your language.", img: images.rock },
   { t: "Massage and physio at home", d: "Verified therapists, booked by the concierge, at your door.", img: homes.livingWarm },
-  { t: "Tennis and training with Felipe", d: "Private tennis and connected training, on your court or at the island's clubs.", img: lifestyle.tennis },
+  { t: "Tennis and personal training", d: "Private tennis and connected training, on your court or at the island's clubs.", img: lifestyle.tennis },
   { t: "Therapy in English", d: "English-speaking psychologists and psychiatrists, online or in person.", img: homes.livingBright },
 ];
 

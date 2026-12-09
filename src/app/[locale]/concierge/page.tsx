@@ -23,7 +23,7 @@ const services = [
   { t: "Car & drivers", d: "Buy, rent or subscribe to a car, and executive drivers whenever you need one.", img: images.bridge },
   { t: "Family", d: "Bilingual schools and nannies, kids' activities, Portuguese lessons for the whole family.", img: homes.gardenHouse },
   { t: "Money", d: "CPF, bank account, Pix, exchange and an accountant who works with foreigners.", img: images.cityWater },
-  { t: "Training & wellness", d: "Tennis and connected training with Felipe Reis, yoga, pilates, massage and physio at home.", img: lifestyle.tennis },
+  { t: "Training & wellness", d: "Private tennis and connected training, yoga, pilates, massage and physio at home.", img: lifestyle.tennis },
   { t: "The sea", d: "Surf, kite, wing and sailing lessons, and boats on the Lagoa.", img: images.harbor, sponsor: "Surf sponsorship available" },
   { t: "Dining & evenings", d: "Tables at the right restaurants, private chefs at home, events and tickets.", img: homes.kitchen },
 ];

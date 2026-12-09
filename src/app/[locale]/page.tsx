@@ -119,7 +119,7 @@ export default async function Home() {
           </div>
           <div className="flex flex-col justify-center gap-3.5 p-8 md:p-12">
             <span className="tag self-start">Partner spotlight</span>
-            <h3 className="font-display text-[38px] leading-[1.1]">Felipe Reis: private tennis and connected training</h3>
+            <h3 className="font-display text-[38px] leading-[1.1]">Private tennis and connected training</h3>
             <p className="text-base leading-relaxed text-stone">
               Lessons at your home court or the island&apos;s best clubs, training plans connected to your watch, in English or Portuguese.
               One partner per page, chosen from verified providers, always labelled.
