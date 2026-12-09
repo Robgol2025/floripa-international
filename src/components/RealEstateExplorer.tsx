@@ -84,7 +84,7 @@ export default function RealEstateExplorer({ listings }: { listings: Listing[] }
   const reset = () => { setMinPrice(0); setMinBeds(0); setMinBaths(0); setTypes([]); setExtras([]); setQuery(""); };
 
   return (
-    <div className="flex h-[calc(100vh-88px)] flex-col">
+    <div className="flex h-[calc(100dvh-77px)] flex-col">
       {/* Search and filter bar */}
       <div className="flex flex-wrap items-center gap-2 border-b border-ink/10 bg-white px-4 py-3">
         <label className="relative w-full sm:w-80">

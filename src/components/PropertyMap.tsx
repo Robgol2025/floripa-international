@@ -24,7 +24,7 @@ export default function PropertyMap({
         const icon = L.divIcon({
           className: "",
           iconSize: [0, 0],
-          html: `<div style="display:inline-block;transform:translate(-50%,-100%) scale(${active ? 1.12 : 1});transition:transform .15s;white-space:nowrap;padding:3px 8px;border-radius:6px;font:700 12px Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);background:${active ? "#14181c" : "#0f5c63"};color:#fff;position:relative">${fmtShort(l.priceBRL)}${l.priceUnit ? "/" + unitShort(l.priceUnit) : ""}<span style="position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:${active ? "#14181c" : "#0f5c63"}"></span></div>`,
+          html: `<div style="display:inline-block;transform:translate(-50%,-100%) scale(${active ? 1.12 : 1});transition:transform .15s;white-space:nowrap;padding:3px 8px;border-radius:6px;font:600 12px Montserrat,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);background:${active ? "#0A2E4F" : "#0F4C81"};color:#fff;position:relative">${fmtShort(l.priceBRL)}${l.priceUnit ? "/" + unitShort(l.priceUnit) : ""}<span style="position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:${active ? "#0A2E4F" : "#0F4C81"}"></span></div>`,
         });
         return (
           <Marker

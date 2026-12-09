@@ -9,7 +9,7 @@ export const metadata = {
 export default async function RealEstatePage() {
   const listings = await getListings();
   return (
-    <section className="pt-[88px]">
+    <section>
       <RealEstateExplorer listings={listings} />
     </section>
   );

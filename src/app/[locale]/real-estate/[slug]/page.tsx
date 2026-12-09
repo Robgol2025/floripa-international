@@ -62,14 +62,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   ];
 
   return (
-    <article className="mx-auto max-w-[1280px] px-4 pb-24 pt-24 md:px-6">
+    <article className="mx-auto max-w-[1280px] px-4 pb-24 pt-8 md:px-6">
       <div className="flex items-center justify-between">
-        <Link href="/en/real-estate" className="text-sm font-semibold text-lagoon hover:underline">← Back to search</Link>
+        <Link href="/en/real-estate" className="text-sm text-stone hover:text-green-dark">Real Estate / {l.neighborhood} / <span className="text-ink">{l.title}</span></Link>
         <SaveShare />
       </div>
 
       {/* Photo collage */}
-      <div className="relative mt-3 grid h-[300px] gap-1.5 overflow-hidden rounded-xl md:h-[460px] md:grid-cols-[1.4fr_1fr]">
+      <div className="relative mt-3 grid h-[300px] gap-1.5 overflow-hidden rounded-lg md:h-[520px] md:grid-cols-2">
         <div className="relative">
           <SafeImage src={photos[0]} alt={l.title} fill priority className="object-cover" sizes="(min-width: 768px) 60vw, 100vw" />
         </div>
@@ -89,21 +89,23 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0">
+          <p className="eyebrow mb-3">{l.neighborhood} · {l.tags[0] ?? l.homeType} · {season ? "Seasonal rental" : "For sale"}</p>
+          <h1 className="font-display mb-4 text-4xl leading-[1.05] md:text-[56px]">{l.title}</h1>
           {/* Price and headline facts */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-3xl font-bold tracking-tight md:text-4xl">{fmtBRL(l.priceBRL)}<span className="text-lg">{unit}</span></p>
+              <p className="text-[28px] font-semibold tracking-tight">{fmtBRL(l.priceBRL)}<span className="text-lg">{unit}</span></p>
               <p className="text-sm text-stone">≈ {fmtUSD(l.priceBRL)}{unit} · approximate exchange rate</p>
               <p className="mt-2 text-base">{l.street ? `${l.street}, ` : ""}{l.neighborhood}, Florianópolis, SC</p>
             </div>
             <div className="flex gap-6 text-center">
               {[[l.beds, "beds"], [l.baths, "baths"], [l.areaM2.toLocaleString("en-US"), "m²"]].map(([n, u]) => (
-                <div key={u}><p className="text-2xl font-bold">{n}</p><p className="text-sm text-stone">{u}</p></div>
+                <div key={u}><p className="font-display text-[32px] leading-none">{n}</p><p className="text-sm text-stone">{u}</p></div>
               ))}
             </div>
           </div>
           <p className="mt-3 flex items-center gap-2 text-sm">
-            <span className={`inline-block h-2.5 w-2.5 rounded-full ${season ? "bg-[#7a5cff]" : "bg-[#d93025]"}`} />
+            <span className={`inline-block h-2.5 w-2.5 rounded-full ${season ? "bg-green" : "bg-blue"}`} />
             <b>{season ? "Season rent, 3-month stays" : "For sale"}</b>
             {l.isSample && <span className="rounded bg-sand px-2 py-0.5 text-xs text-stone">Sample listing</span>}
           </p>
@@ -111,17 +113,17 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           {/* Fact tiles */}
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {tiles.map((t) => (
-              <div key={t.k} className="rounded-lg bg-sand px-3 py-3">
+              <div key={t.k} className="rounded-md bg-sky px-3 py-3">
                 <p className="text-xs text-stone">{t.k}</p>
                 <p className="text-sm font-semibold">{t.v}</p>
               </div>
             ))}
           </div>
 
-          <section className="mt-10 border-t border-ink/10 pt-8">
-            <h2 className="text-xl font-bold">What&apos;s special</h2>
+          <section className="mt-10 border-t border-line pt-10">
+            <h2 className="font-display text-[34px] leading-tight md:text-[40px]">What&apos;s special</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {l.tags.map((t) => <li key={t} className="rounded-md bg-lagoon-light px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-lagoon">{t}</li>)}
+              {l.tags.map((t) => <li key={t} className="tag tag-blue">{t}</li>)}
             </ul>
             <p className="mt-4 leading-relaxed text-ink/85">{l.summary}</p>
             <p className="mt-3 leading-relaxed text-ink/85">
@@ -132,9 +134,9 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           </section>
 
           {/* Drone video placeholder */}
-          <section id="drone" className="mt-10 border-t border-ink/10 pt-8">
-            <h2 className="text-xl font-bold">Aerial video and walkthrough</h2>
-            <div className="relative mt-4 aspect-video overflow-hidden rounded-xl bg-ink">
+          <section id="drone" className="mt-10 border-t border-line pt-10">
+            <h2 className="font-display text-[34px] leading-tight md:text-[40px]">Aerial video and walkthrough</h2>
+            <div className="relative mt-4 aspect-video overflow-hidden rounded-lg bg-ink">
               <SafeImage src={photos[0]} alt="" fill className="object-cover opacity-50" sizes="(min-width: 1024px) 800px, 100vw" />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-ink">▶</span>
@@ -145,16 +147,16 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           </section>
 
           {season && (
-            <section className="mt-10 border-t border-ink/10 pt-8">
-              <h2 className="text-xl font-bold">Concierge included</h2>
+            <section className="mt-10 border-t border-line pt-10">
+              <h2 className="font-display text-[34px] leading-tight md:text-[40px]">Concierge included</h2>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {seasonIncluded.map((s) => <li key={s} className="flex gap-2 text-sm"><span className="text-lagoon">✓</span>{s}</li>)}
+                {seasonIncluded.map((s) => <li key={s} className="flex gap-2 text-sm"><span className="text-green-dark">✓</span>{s}</li>)}
               </ul>
             </section>
           )}
 
-          <section className="mt-10 border-t border-ink/10 pt-8">
-            <h2 className="text-xl font-bold">Facts &amp; features</h2>
+          <section className="mt-10 border-t border-line pt-10">
+            <h2 className="font-display text-[34px] leading-tight md:text-[40px]">Facts &amp; features</h2>
             <div className="mt-4 grid gap-6 sm:grid-cols-3">
               {groups.map((g) => (
                 <div key={g.title}>
@@ -172,11 +174,12 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           </section>
 
           {l.distances && (
-            <section className="mt-10 border-t border-ink/10 pt-8">
-              <h2 className="text-xl font-bold">Getting around</h2>
+            <section className="mt-10 border-t border-line pt-10">
+              <h2 className="font-display text-[34px] leading-tight md:text-[40px]">Life around the house</h2>
+              <p className="mt-1 text-sm text-stone">Minutes by car unless marked. Measured by our team.</p>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {l.distances.map((d) => (
-                  <div key={d.label} className="rounded-lg border border-ink/10 p-3">
+                  <div key={d.label} className="border-t border-line py-3">
                     <p className="text-xs text-stone">{d.label}</p>
                     <p className="text-sm font-semibold">{d.value}</p>
                   </div>
@@ -185,15 +188,15 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             </section>
           )}
 
-          <section className="mt-10 border-t border-ink/10 pt-8">
-            <h2 className="text-xl font-bold">Location</h2>
+          <section className="mt-10 border-t border-line pt-10">
+            <h2 className="font-display text-[34px] leading-tight md:text-[40px]">Location</h2>
             <p className="mt-1 text-sm text-stone">Approximate location. The exact address is shared after your first conversation with Felipe.</p>
-            <div className="mt-4 h-80 overflow-hidden rounded-xl"><MiniMap listing={l} /></div>
+            <div className="mt-4 h-80 overflow-hidden rounded-md"><MiniMap listing={l} /></div>
           </section>
 
           {similar.length > 0 && (
-            <section className="mt-10 border-t border-ink/10 pt-8">
-              <h2 className="text-xl font-bold">Similar homes</h2>
+            <section className="mt-10 border-t border-line pt-10">
+              <h2 className="font-display text-[34px] leading-tight md:text-[40px]">{season ? "More season homes" : "More homes on the island"}</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 {similar.map((s) => <PropertyCard key={s.slug} l={s} />)}
               </div>
@@ -201,13 +204,27 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           )}
         </div>
 
-        <aside className="lg:sticky lg:top-6 lg:h-fit">
+        <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:h-fit">
+          <div className="flex items-center gap-3.5 rounded-lg border border-line bg-white p-5">
+            <div className="font-display flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue text-2xl text-sand">FR</div>
+            <div>
+              <p className="font-semibold">Felipe Reis</p>
+              <p className="text-[13px] text-stone">Your agent · EN, PT</p>
+              <a href={contact} className="text-[13px] font-medium text-blue hover:text-green-dark">WhatsApp →</a>
+            </div>
+          </div>
           <TourCard contact={contact} season={season} />
-          <div className="mt-4 rounded-xl border border-ink/10 bg-sand p-4">
-            <p className="text-[10px] uppercase tracking-widest text-stone">Sponsored</p>
-            <p className="mt-1 text-sm font-semibold">Moving from abroad?</p>
-            <p className="text-xs text-stone">Our partner immigration lawyer guides residency step by step, in English.</p>
-            <Link href="/en/relocation" className="mt-2 inline-block text-xs font-semibold text-lagoon hover:underline">See the visa guide →</Link>
+          <div className="rounded-lg bg-mist p-6">
+            <p className="eyebrow mb-1.5">Included with this home</p>
+            <p className="font-display mb-1.5 text-[26px] leading-tight">{season ? "Concierge for the whole stay" : "Six months of Concierge"}</p>
+            <p className="mb-3 text-sm text-stone">Arrival, doctors, school, car and everything else, handled by our AI concierge and our team.</p>
+            <Link href="/en/concierge" className="text-sm font-semibold hover:text-green-dark">How the concierge works →</Link>
+          </div>
+          <div className="rounded-lg border border-line p-5">
+            <span className="tag">Recommended partner</span>
+            <p className="mt-2 text-sm font-semibold">Moving from abroad?</p>
+            <p className="text-[13px] text-stone">Our partner immigration lawyer guides residency step by step, in English.</p>
+            <Link href="/en/guides/visa-and-residency" className="mt-2 inline-block text-[13px] font-semibold text-blue hover:text-green-dark">See the visa guide →</Link>
           </div>
         </aside>
       </div>

@@ -1,123 +1,290 @@
 import Image from "next/image";
 import Link from "next/link";
-import SearchBar from "@/components/SearchBar";
-import FloripaNow from "@/components/FloripaNow";
-import { images } from "@/lib/images";
-import { fmtBRL, getListings } from "@/lib/listings";
+import { FloripaStrip, LiveFloripa } from "@/components/FloripaNow";
+import NewsletterForm from "@/components/NewsletterForm";
+import HeroAsk from "@/components/HeroAsk";
+import AiInterview from "@/components/AiInterview";
+import { images, homes, lifestyle } from "@/lib/images";
+import { getListings } from "@/lib/listings";
+import { fmtBRL, fmtUSD } from "@/lib/format";
+import { getGuides } from "@/lib/guides";
 
-const paths = [
-  { title: "Move to Floripa", text: "Visas, neighborhoods, schools, banking and Pix, your first 30 days.", href: "/en/relocation", image: images.cityAerial },
-  { title: "Spend the season", text: "Premium homes, boats, kite, surf and the best tables on the island.", href: "/en/live-well", image: images.harbor },
-  { title: "Invest and build", text: "High-end real estate, opening a company and the island's tech scene.", href: "/en/business", image: images.bridge },
+const featuredSlugs = ["lagoa-waterfront-pier", "campeche-beachfront-penthouse", "lagoa-season-pier-house"];
+
+const neighbourhoods = [
+  { name: "Lagoa", text: "Lagoon life, sailing, nightlife", image: images.boatsIsland },
+  { name: "Campeche", text: "Surf, families, long beach", image: images.beachSwim },
+  { name: "Rio Tavares", text: "Green, central, schools", image: images.beachFromHill },
+  { name: "Armação & Matadeiro", text: "Wild beaches, quiet luxury", image: images.rock },
 ];
 
-const pillars = [
-  { k: "01", title: "Real estate", text: "Curated high-end homes for sale and premium seasonal rentals, with drone video and live video tours." },
-  { k: "02", title: "Relocation", text: "Step-by-step visa guides, a partner immigration lawyer and a concierge that handles the rest." },
-  { k: "03", title: "Business and tech", text: "Coworking, company setup and introductions to one of Brazil's strongest tech hubs." },
-  { k: "04", title: "Live well", text: "Surf, kitesurf, wingfoil, sailing, paragliding, tennis and personal training with Felipe." },
+const categories = ["Drivers", "Massage & yoga", "Personal training", "Surf, kite & sailing", "Private chef", "Bilingual nannies", "Cleaning", "Portuguese tutors"];
+
+const providerCards = [
+  { title: "Executive drivers", text: "Airport and private terminal pickups, a driver on call for the season.", image: images.bridge },
+  { title: "Wellness at home", text: "Massage, yoga, pilates and physio, in your language.", image: homes.livingWarm },
+  { title: "On the water", text: "Surf, kite, wing and sailing coaches, boats on the Lagoa.", image: images.harbor },
+  { title: "Home and family", text: "Bilingual nannies, cleaning, laundry and private chefs.", image: homes.kitchen },
+];
+
+const events = [
+  { day: "Thu", title: "Expat sunset meetup · Lagoa", tag: "Community", cta: "Join" },
+  { day: "Fri", title: "Wine dinner by the bay · Santo Antônio de Lisboa", tag: "Sponsored", cta: "Reserve", sponsored: true },
+  { day: "Sat", title: "Kite session with a coach · Lagoa", tag: "Sport", cta: "Book" },
+  { day: "Sun", title: "Oyster tasting tour · Ribeirão da Ilha", tag: "Food", cta: "Book" },
 ];
 
 export default async function Home() {
-  const featured = (await getListings()).slice(0, 3);
+  const all = await getListings();
+  const featured = featuredSlugs.map((s) => all.find((l) => l.slug === s)).filter((l) => !!l);
+  const homesToShow = featured.length === 3 ? featured : all.slice(0, 3);
+  const guides = getGuides().filter((g) => g.main);
+
   return (
     <>
-      <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
-        <Image src={images.hero} alt="Aerial view of a beach in Florianópolis" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/60" />
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center text-white">
-          <p className="mb-4 text-xs uppercase tracking-[0.3em]">Florianópolis · Santa Catarina · Brazil</p>
-          <h1 className="font-display text-5xl leading-tight md:text-7xl">
-            Your private office<br /> on the island
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/90">
-            Homes, relocation, business and the good life in Florianópolis, handled by people who lived abroad and know what you need.
+      {/* HERO */}
+      <section className="relative h-[min(760px,88vh)] min-h-[600px] overflow-hidden bg-blue">
+        <Image src={images.hero} alt="Aerial view of the south of Florianópolis island" fill priority className="object-cover" sizes="100vw" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,46,79,.15)_30%,rgba(10,46,79,.85)_100%)]" />
+        <div className="wrap relative flex h-full flex-col justify-end pb-10 text-sand">
+          <p className="eyebrow mb-3 !text-green-light">Florianópolis · South &amp; East of the island</p>
+          <h1 className="font-display mb-5 max-w-[900px] text-5xl leading-none md:text-[88px]">Arrive in Floripa as if you had always lived here.</h1>
+          <p className="mb-8 max-w-[620px] text-lg leading-normal text-mist-blue md:text-[19px]">
+            Tell our AI concierge who is coming and what you need. It matches your home and the services, and our team on the island makes it happen.
           </p>
-          <div className="mt-10 flex w-full justify-center">
-            <SearchBar />
-          </div>
+          <HeroAsk />
+          <Link href="/en/real-estate" className="mt-5 self-start text-sm text-mist-blue underline underline-offset-4 hover:text-white">Or search homes on the map →</Link>
         </div>
       </section>
 
-      <FloripaNow />
+      <FloripaStrip />
 
-      <section className="mx-auto mt-24 max-w-7xl px-6">
-        <h2 className="font-display text-4xl md:text-5xl">Where do you want to start?</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {paths.map((p) => (
-            <Link key={p.title} href={p.href} className="group relative h-96 overflow-hidden rounded-3xl">
-              <Image src={p.image} alt="" fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
-              <div className="absolute bottom-0 p-8 text-white">
-                <h3 className="font-display text-3xl">{p.title}</h3>
-                <p className="mt-2 text-sm text-white/85">{p.text}</p>
+      {/* AI CONCIERGE INTERVIEW: the main entry */}
+      <section id="start" className="scroll-mt-20 bg-sky py-24">
+        <div className="wrap">
+          <p className="eyebrow mb-3">Start here · AI concierge</p>
+          <h2 className="font-display mb-3 max-w-3xl text-4xl leading-[1.05] md:text-[52px]">Tell us about your move. We match the home and the help.</h2>
+          <p className="mb-10 max-w-2xl text-stone">
+            Everyone arrives differently. One family already has a health plan, another wants someone at every appointment; one wants a car, another a driver.
+            Our AI concierge listens first, then builds your plan.
+          </p>
+          <AiInterview listings={all} />
+        </div>
+      </section>
+
+      {/* FEATURED HOMES */}
+      <section id="homes" className="wrap pb-20 pt-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow mb-3">Real Estate</p>
+            <h2 className="font-display text-4xl leading-[1.05] md:text-[52px]">Homes, seen from above</h2>
+          </div>
+          <div className="flex gap-3">
+            <Link className="btn" href="/en/real-estate">Map search</Link>
+            <Link className="btn" href="/en/real-estate?type=season">Seasonal rentals</Link>
+          </div>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {homesToShow.map((l) => (
+            <Link key={l.slug} href={`/en/real-estate/${l.slug}`} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded">
+                <Image src={l.images[0]} alt={l.title} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" />
+                {l.badges?.[0] && <span className="absolute left-3 top-3 rounded-sm bg-sand/95 px-2 py-1 text-[11px] uppercase tracking-[.12em]">{l.badges[0]}</span>}
               </div>
+              <p className="mt-4 text-xs uppercase tracking-[.12em] text-green-dark">
+                {l.neighborhood} · {l.type === "sale" ? (l.tags[0] ?? "For sale") : `Seasonal · ${l.minStay ?? "3 months"}`}
+              </p>
+              <h3 className="font-display my-1.5 text-[28px] leading-tight group-hover:text-blue">{l.title}</h3>
+              <p className="text-sm text-stone">{l.beds} suites · {l.areaM2} m² · {l.tags.slice(1, 3).join(" · ")}</p>
+              <p className="mt-2.5 text-lg font-medium">
+                {fmtBRL(l.priceBRL)}{l.priceUnit ? ` / ${l.priceUnit}` : ""}{" "}
+                <span className="text-[13px] font-normal text-stone">≈ {fmtUSD(l.priceBRL)}</span>
+              </p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto mt-28 max-w-7xl px-6">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-widest text-lagoon">Real estate</p>
-            <h2 className="font-display text-4xl md:text-5xl">Featured homes</h2>
+      {/* PARTNER SPOTLIGHT */}
+      <section aria-label="Partner spotlight" className="wrap pb-24">
+        <div className="grid overflow-hidden rounded-md bg-mist md:grid-cols-2">
+          <div className="relative min-h-[300px]">
+            <Image src={lifestyle.tennis} alt="Tennis court" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
-          <Link href="/en/real-estate" className="text-sm underline underline-offset-4">View all on the map</Link>
-        </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {featured.map((l) => (
-            <Link href={`/en/real-estate/${l.slug}`} key={l.slug} className="overflow-hidden rounded-3xl bg-white shadow-sm transition hover:shadow-lg">
-              <div className="relative h-64">
-                <Image src={l.images[0]} alt={l.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs">
-                  {l.type === "sale" ? "For sale" : "Seasonal rental"} {l.isSample ? " · Sample" : ""}
-                </span>
-              </div>
-              <div className="p-6">
-                <p className="text-xs uppercase tracking-widest text-stone">{l.neighborhood}</p>
-                <h3 className="mt-1 font-display text-2xl">{l.title}</h3>
-                <p className="mt-3 text-lg">
-                  {fmtBRL(l.priceBRL)}{l.priceUnit ? <span className="text-sm text-stone"> / {l.priceUnit}</span> : null}
-                </p>
-                <p className="mt-1 text-sm text-stone">{l.beds} bedrooms · {l.areaM2} m² · {l.tags.join(" · ")}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-28 max-w-7xl px-6">
-        <div className="grid gap-12 rounded-3xl bg-lagoon p-10 text-white md:grid-cols-2 md:p-16">
-          <div>
-            <h2 className="font-display text-4xl md:text-5xl">Everything you need, one trusted team</h2>
-            <p className="mt-6 text-white/85">
-              We test every partner we recommend. When you reach out, a real person answers, in your language.
+          <div className="flex flex-col justify-center gap-3.5 p-8 md:p-12">
+            <span className="tag self-start">Partner spotlight</span>
+            <h3 className="font-display text-[38px] leading-[1.1]">Felipe Reis: private tennis and connected training</h3>
+            <p className="text-base leading-relaxed text-stone">
+              Lessons at your home court or the island&apos;s best clubs, training plans connected to your watch, in English or Portuguese.
+              One partner per page, chosen from verified providers, always labelled.
             </p>
+            <Link href="/en/concierge#request" className="text-sm font-medium hover:text-green-dark">Book a session →</Link>
           </div>
-          <div className="grid gap-8 sm:grid-cols-2">
-            {pillars.map((p) => (
-              <div key={p.k}>
-                <p className="font-display text-2xl text-white/60">{p.k}</p>
-                <h3 className="mt-1 text-lg font-medium">{p.title}</h3>
-                <p className="mt-2 text-sm text-white/80">{p.text}</p>
-              </div>
+        </div>
+      </section>
+
+      <LiveFloripa />
+
+      {/* CONCIERGE */}
+      <section id="concierge" className="wrap py-24">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md">
+            <Image src={homes.villaPool} alt="Villa with pool on the island" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <div className="absolute inset-x-4 bottom-4 rounded-xl bg-sand/95 p-4 text-[15px] shadow-lg">
+              <p className="mb-1 text-xs text-stone">Concierge · replied in 2 min</p>
+              Done. Your driver picks you up at 7:30 pm. Rain is likely after 9, so take an umbrella. Shall I book the table too?
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow mb-3">Concierge · 24/7</p>
+            <h2 className="font-display mb-4 text-4xl leading-[1.05] md:text-[52px]">Ask once. We take care of the rest.</h2>
+            <p className="mb-10 max-w-xl text-stone">
+              Message us any time, in your language. Our AI concierge understands what you need, books the right verified person, sends you the details and follows through.
+              Our team on the island does the work.
+            </p>
+            <div className="grid gap-6 sm:grid-cols-3">
+              {[
+                { t: "Guide", p: "Free", d: "The site, the verified guide, Live Floripa and simple requests by WhatsApp." },
+                { t: "Concierge", p: "Monthly plan", d: "Any request, 24 hours: doctors, school, car, shopping, reservations." },
+                { t: "Private", p: "By proposal", d: "A dedicated person, the house cared for while you are away, the whole season organised." },
+              ].map((x, i) => (
+                <div key={x.t} className={i === 2 ? "border-t-[6px] border-green-dark pt-5" : "border-t-2 border-ink pt-6"}>
+                  <h3 className="font-display mb-1 text-[32px]">{x.t}</h3>
+                  <p className="mb-3 text-sm text-green-dark">{x.p}</p>
+                  <p className="text-[15px] leading-relaxed text-stone">{x.d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-5">
+              <Link href="/en/concierge" className="btn btn-blue">How the concierge works</Link>
+              <p className="text-sm text-stone">Buy a home with us and six months of Concierge come included.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VERIFIED GUIDE */}
+      <section id="guide" className="scroll-mt-20 bg-sky py-24">
+        <div className="wrap">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow mb-3">Verified Guide</p>
+              <h2 className="font-display text-4xl leading-[1.05] md:text-[52px]">People we would let into our own homes</h2>
+            </div>
+            <Link className="btn" href="/en/partners">Become a partner</Link>
+          </div>
+          <div className="mb-8 flex flex-wrap gap-2.5">
+            {categories.map((c, i) => (
+              <span key={c} className={`btn min-h-10 ${i === 0 ? "btn-blue" : ""}`}>{c}</span>
             ))}
           </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {providerCards.map((p) => (
+              <article key={p.title} className="overflow-hidden rounded-md bg-sand">
+                <div className="relative aspect-square">
+                  <Image src={p.image} alt="" fill className="object-cover" sizes="(min-width: 1024px) 25vw, 50vw" />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-ink/80 px-3 py-1 text-xs text-sand">▶ 30-sec intro video</span>
+                </div>
+                <div className="p-5">
+                  <span className="tag tag-blue">✓ Verified</span>
+                  <h3 className="mb-1 mt-3 text-lg font-semibold">{p.title}</h3>
+                  <p className="text-sm text-stone">{p.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-stone">Every provider passes an English interview, records a video introduction and is tested by us as a real client. First providers go live this month.</p>
         </div>
       </section>
 
-      <section className="relative mx-auto mt-28 max-w-7xl overflow-hidden rounded-3xl px-6">
-        <div className="relative h-[28rem] overflow-hidden rounded-3xl">
-          <Image src={images.rock} alt="" fill className="object-cover" sizes="100vw" />
-          <div className="absolute inset-0 bg-black/45" />
-          <div className="absolute inset-0 flex flex-col items-start justify-end p-10 text-white md:p-16">
-            <h2 className="max-w-xl font-display text-4xl md:text-5xl">Tell us what you need. We handle the rest.</h2>
-            <p className="mt-4 max-w-lg text-white/85">From landing by private jet to the first day of school, our concierge plans your arrival.</p>
-            <Link href="/en/concierge" className="mt-8 rounded-full bg-white px-8 py-3 text-sm font-medium text-ink hover:bg-sand">
-              Talk to our concierge
+      {/* NEIGHBOURHOODS */}
+      <section className="wrap py-24">
+        <p className="eyebrow mb-3">Where to live</p>
+        <h2 className="font-display mb-8 text-4xl leading-[1.05] md:text-[52px]">The south and east of the island</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {neighbourhoods.map((n) => (
+            <Link key={n.name} href={`/en/real-estate?q=${encodeURIComponent(n.name.split(" ")[0])}`} className="group relative block aspect-[3/4] overflow-hidden rounded-md bg-blue-mid">
+              <Image src={n.image} alt={n.name} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 50vw" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(10,46,79,.8)_100%)]" />
+              <div className="absolute bottom-5 left-5 text-sand">
+                <p className="font-display text-[30px] leading-tight">{n.name}</p>
+                <p className="text-[13px] text-mist-blue">{n.text}</p>
+              </div>
             </Link>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-stone">
+          Also: Joaquina, Praia Mole, Barra da Lagoa, Morro das Pedras · <Link href="/en/real-estate" className="underline underline-offset-4">Jurerê &amp; the north</Link>
+        </p>
+      </section>
+
+      {/* MOVING HERE */}
+      <section id="moving" className="bg-blue py-24 text-sand">
+        <div className="wrap grid items-start gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow mb-3 !text-green-light">Practical Guides</p>
+            <h2 className="font-display mb-5 text-4xl leading-[1.05] md:text-[52px]">Your move, step by step</h2>
+            <p className="mb-7 leading-relaxed text-mist-blue">Visa, CPF, bank and Pix, schools, getting around, a car and your company, with the official links.</p>
+            <ul className="divide-y divide-blue-soft border-y border-blue-soft">
+              {guides.map((g, i) => (
+                <li key={g.slug}>
+                  <Link href={`/en/guides/${g.slug}`} className="flex items-center gap-5 py-3.5 hover:text-green-light">
+                    <span className="font-display w-8 text-2xl text-green-light">{i + 1}</span>
+                    <span className="flex-1 text-base">{g.short}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/en/guides" className="btn btn-light mt-7">All practical guides</Link>
           </div>
+          <div className="flex flex-col gap-3.5 rounded-md bg-sand p-9 text-ink">
+            <span className="tag self-start">Recommended partner</span>
+            <div className="flex items-center gap-4">
+              <div className="relative h-[72px] w-[72px] overflow-hidden rounded-full">
+                <Image src={images.cityAerial} alt="" fill className="object-cover" sizes="72px" />
+              </div>
+              <div>
+                <h3 className="font-display text-[28px] leading-tight">Our immigration lawyer</h3>
+                <p className="text-sm text-stone">Visas and residency · EN, ES</p>
+              </div>
+            </div>
+            <p className="text-[15px] leading-relaxed text-stone">The partner we send every client to for visa and residency, from the first call to the Federal Police appointment.</p>
+            <Link href="/en/concierge#request" className="btn btn-blue self-start">Book a consultation</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* EVENTS */}
+      <section className="wrap py-24">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow mb-3">This week</p>
+            <h2 className="font-display text-4xl leading-[1.05] md:text-[52px]">On the island</h2>
+          </div>
+          <Link className="btn" href="/en/events">Full calendar</Link>
+        </div>
+        <div className="border-b border-line">
+          {events.map((e) => (
+            <div key={e.title} className={`flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line py-5 ${e.sponsored ? "bg-mist px-4" : ""}`}>
+              <p className="font-display w-[110px] text-[32px]">{e.day}</p>
+              <p className="flex-[1_1_300px] text-[17px]">{e.title}</p>
+              <span className={`tag ${e.sponsored ? "" : "tag-blue"}`}>{e.tag}</span>
+              <Link href="/en/concierge#request" className="text-sm hover:text-green-dark">{e.cta} →</Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section id="newsletter" className="bg-mist py-20">
+        <div className="wrap flex flex-wrap items-center justify-between gap-8">
+          <div className="max-w-[560px]">
+            <p className="eyebrow mb-3">The Floripa Letter · every Friday</p>
+            <h2 className="font-display mb-2 text-4xl leading-[1.1] md:text-[44px]">The week on the island, in five minutes</h2>
+            <p className="text-[13px] text-stone">Sponsorship available</p>
+          </div>
+          <NewsletterForm />
         </div>
       </section>
     </>
