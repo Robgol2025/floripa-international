@@ -13,3 +13,22 @@ export const images = {
   rock: u("photo-1597477342927-b48412305e45"),
   cityWater: u("photo-1597857473639-c505b753bb25"),
 };
+
+// Placeholder home photography for the real estate mock-up (Unsplash, free license).
+export const homes = {
+  villaPool: u("photo-1613490493576-7fde63acd811"),
+  modernExterior: u("photo-1600596542815-ffad4c1539a9"),
+  exteriorDusk: u("photo-1600585154340-be6161a56a0c"),
+  livingOpen: u("photo-1600607687939-ce8a6c25118c"),
+  livingBright: u("photo-1600566753190-17f0baa2a6c3"),
+  livingSofa: u("photo-1600210492486-724fe5c67fb0"),
+  whiteHouse: u("photo-1600047509807-ba8f99d2cdde"),
+  glassHouse: u("photo-1512917774080-9991f1c4c750"),
+  suburbanHouse: u("photo-1580587771525-78b9dba3b914"),
+  gardenHouse: u("photo-1564013799919-ab600027ffc6"),
+  kitchen: u("photo-1600607687644-c7171b42498f"),
+  livingWarm: u("photo-1600566752355-35792bedcfea"),
+  poolDeck: u("photo-1600585154526-990dced4db0d"),
+  bedroom: u("photo-1616594039964-ae9021a400a0"),
+  bathroom: u("photo-1584622650111-993a426fbf0a"),
+};
