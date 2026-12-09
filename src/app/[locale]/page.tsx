@@ -3,7 +3,7 @@ import Link from "next/link";
 import SearchBar from "@/components/SearchBar";
 import FloripaNow from "@/components/FloripaNow";
 import { images } from "@/lib/images";
-import { fmtBRL, sampleListings } from "@/lib/listings";
+import { fmtBRL, getListings } from "@/lib/listings";
 
 const paths = [
   { title: "Move to Floripa", text: "Visas, neighborhoods, schools, banking and Pix, your first 30 days.", href: "/en/relocation", image: images.cityAerial },
@@ -18,7 +18,8 @@ const pillars = [
   { k: "04", title: "Live well", text: "Surf, kitesurf, wingfoil, sailing, paragliding, tennis and personal training with Felipe." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const featured = (await getListings()).slice(0, 3);
   return (
     <>
       <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
@@ -65,12 +66,12 @@ export default function Home() {
           <Link href="/en/real-estate" className="text-sm underline underline-offset-4">View all on the map</Link>
         </div>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {sampleListings.map((l) => (
-            <article key={l.slug} className="overflow-hidden rounded-3xl bg-white shadow-sm">
+          {featured.map((l) => (
+            <Link href={`/en/real-estate/${l.slug}`} key={l.slug} className="overflow-hidden rounded-3xl bg-white shadow-sm transition hover:shadow-lg">
               <div className="relative h-64">
-                <Image src={l.image} alt={l.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                <Image src={l.images[0]} alt={l.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs">
-                  {l.type === "sale" ? "For sale" : "Seasonal rental"} · Sample
+                  {l.type === "sale" ? "For sale" : "Seasonal rental"} {l.isSample ? " · Sample" : ""}
                 </span>
               </div>
               <div className="p-6">
@@ -81,7 +82,7 @@ export default function Home() {
                 </p>
                 <p className="mt-1 text-sm text-stone">{l.beds} bedrooms · {l.areaM2} m² · {l.tags.join(" · ")}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
