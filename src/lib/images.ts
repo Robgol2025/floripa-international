@@ -32,3 +32,8 @@ export const homes = {
   bedroom: u("photo-1616594039964-ae9021a400a0"),
   bathroom: u("photo-1584622650111-993a426fbf0a"),
 };
+
+// Extra lifestyle placeholders (Unsplash, free license).
+export const lifestyle = {
+  tennis: u("photo-1554068865-24cecd4e34b8"),
+};
