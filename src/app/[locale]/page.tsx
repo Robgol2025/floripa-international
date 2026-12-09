@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloripaStrip, LiveFloripa } from "@/components/FloripaNow";
 import NewsletterForm from "@/components/NewsletterForm";
-import HeroAsk from "@/components/HeroAsk";
-import AiInterview from "@/components/AiInterview";
 import { images, homes, lifestyle } from "@/lib/images";
 import { getListings } from "@/lib/listings";
 import { fmtBRL, fmtUSD } from "@/lib/format";
@@ -50,27 +48,35 @@ export default async function Home() {
           <p className="eyebrow mb-3 !text-green-light">Florianópolis · South &amp; East of the island</p>
           <h1 className="font-display mb-5 max-w-[900px] text-5xl leading-none md:text-[88px]">Arrive in Floripa as if you had always lived here.</h1>
           <p className="mb-8 max-w-[620px] text-lg leading-normal text-mist-blue md:text-[19px]">
-            Tell our AI concierge who is coming and what you need. It matches your home and the services, and our team on the island makes it happen.
+            Your home, your arrival and your everyday life on the island, handled by one team that already lives here.
           </p>
-          <HeroAsk />
-          <Link href="/en/real-estate" className="mt-5 self-start text-sm text-mist-blue underline underline-offset-4 hover:text-white">Or search homes on the map →</Link>
+          <form role="search" action="/en/real-estate" className="flex max-w-[880px] flex-wrap overflow-hidden rounded-md bg-sand text-ink">
+            <label className="flex-[1_1_200px] border-b border-line px-5 py-3.5 text-xs uppercase tracking-[.1em] md:border-b-0 md:border-r">
+              I want to
+              <select name="type" className="block min-h-7 w-full bg-transparent text-base normal-case tracking-normal">
+                <option value="sale">Buy a home</option>
+                <option value="season">Seasonal rental (3+ months)</option>
+                <option value="service">Book a service</option>
+              </select>
+            </label>
+            <label className="flex-[1_1_200px] border-b border-line px-5 py-3.5 text-xs uppercase tracking-[.1em] md:border-b-0 md:border-r">
+              Area
+              <input name="q" placeholder="Lagoa, Campeche, Rio Tavares…" className="block min-h-7 w-full bg-transparent text-base normal-case tracking-normal placeholder:text-stone focus:outline-none" />
+            </label>
+            <label className="flex-[1_1_180px] px-5 py-3.5 text-xs uppercase tracking-[.1em]">
+              Lifestyle
+              <select name="lifestyle" className="block min-h-7 w-full bg-transparent text-base normal-case tracking-normal">
+                <option>Beachfront</option>
+                <option>Lagoon view</option>
+                <option>Near bilingual school</option>
+              </select>
+            </label>
+            <button className="min-h-[72px] flex-[1_0_auto] bg-green px-9 text-[15px] font-medium text-ink hover:bg-green-light md:flex-none">Search</button>
+          </form>
         </div>
       </section>
 
       <FloripaStrip />
-
-      {/* AI CONCIERGE INTERVIEW: the main entry */}
-      <section id="start" className="scroll-mt-20 bg-sky py-24">
-        <div className="wrap">
-          <p className="eyebrow mb-3">Start here · AI concierge</p>
-          <h2 className="font-display mb-3 max-w-3xl text-4xl leading-[1.05] md:text-[52px]">Tell us about your move. We match the home and the help.</h2>
-          <p className="mb-10 max-w-2xl text-stone">
-            Everyone arrives differently. One family already has a health plan, another wants someone at every appointment; one wants a car, another a driver.
-            Our AI concierge listens first, then builds your plan.
-          </p>
-          <AiInterview listings={all} />
-        </div>
-      </section>
 
       {/* FEATURED HOMES */}
       <section id="homes" className="wrap pb-20 pt-24">
@@ -139,7 +145,7 @@ export default async function Home() {
             <p className="eyebrow mb-3">Concierge · 24/7</p>
             <h2 className="font-display mb-4 text-4xl leading-[1.05] md:text-[52px]">Ask once. We take care of the rest.</h2>
             <p className="mb-10 max-w-xl text-stone">
-              Message us any time, in your language. Our AI concierge understands what you need, books the right verified person, sends you the details and follows through.
+              Message us any time, in your language. Our concierge books the right verified person, sends you the details and follows through.
               Our team on the island does the work.
             </p>
             <div className="grid gap-6 sm:grid-cols-3">

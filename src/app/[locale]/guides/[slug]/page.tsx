@@ -35,7 +35,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-md bg-blue p-6 text-sand">
             <p className="font-display mb-2 text-2xl">Rather not deal with it?</p>
-            <p className="mb-4 text-sm text-mist-blue">Tell our AI concierge what you need. Our team books it and goes with you.</p>
+            <p className="mb-4 text-sm text-mist-blue">Tell our concierge what you need. Our team books it and goes with you.</p>
             <Link href="/en/concierge#request" className="btn btn-green">Ask the concierge</Link>
           </div>
           <div>

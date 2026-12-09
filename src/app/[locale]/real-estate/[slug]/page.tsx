@@ -217,7 +217,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           <div className="rounded-lg bg-mist p-6">
             <p className="eyebrow mb-1.5">Included with this home</p>
             <p className="font-display mb-1.5 text-[26px] leading-tight">{season ? "Concierge for the whole stay" : "Six months of Concierge"}</p>
-            <p className="mb-3 text-sm text-stone">Arrival, doctors, school, car and everything else, handled by our AI concierge and our team.</p>
+            <p className="mb-3 text-sm text-stone">Arrival, doctors, school, car and everything else, handled by our team.</p>
             <Link href="/en/concierge" className="text-sm font-semibold hover:text-green-dark">How the concierge works →</Link>
           </div>
           <div className="rounded-lg border border-line p-5">

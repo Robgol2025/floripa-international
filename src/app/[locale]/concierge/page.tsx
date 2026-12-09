@@ -45,7 +45,7 @@ export default function ConciergePage() {
           <p className="eyebrow mb-3 !text-green-light">Floripa International Concierge</p>
           <h1 className="font-display mb-5 max-w-[760px] text-5xl leading-[1.02] md:text-[76px]">Ask once. We take care of the rest.</h1>
           <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-mist-blue">
-            An AI concierge that answers in minutes, day and night, in six languages, and a team of verified people on the island who get it done.
+            A concierge that answers in minutes, day and night, in six languages, and a team of verified people on the island who get it done.
           </p>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-green" href={whatsappHref("concierge page")}>Message us on WhatsApp</a>
@@ -78,7 +78,7 @@ export default function ConciergePage() {
             <h2 className="font-display mb-4 text-4xl leading-[1.05] md:text-5xl">Two minutes, start to finish</h2>
             <p className="leading-relaxed text-stone">
               Behind the reply: your address from your profile, the best-rated verified driver who is free, the driver&apos;s confirmation on WhatsApp, and tonight&apos;s forecast.
-              The AI concierge runs around the clock and plans every step; our people on the island do the work.
+              Smart software keeps track of every detail around the clock; our people on the island do the work.
             </p>
           </div>
           <div className="flex flex-col gap-3.5 rounded-xl bg-sand p-6 shadow-[0_12px_32px_rgba(10,46,79,.12)]">
