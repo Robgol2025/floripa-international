@@ -15,8 +15,8 @@ jobs:
       PROJECT_REF: jaholfajbaqatpjtcjds
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/setup-node@v4
         with:
-          version: latest
-      - run: supabase link --project-ref "$PROJECT_REF"
-      - run: supabase db push --include-all
+          node-version: 22
+      - run: npx --yes supabase@3.5.0 link --project-ref "$PROJECT_REF"
+      - run: npx --yes supabase@3.5.0 db push --include-all
