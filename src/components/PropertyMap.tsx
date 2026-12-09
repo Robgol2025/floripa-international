@@ -16,8 +16,8 @@ export default function PropertyMap({
   return (
     <MapContainer center={center ?? [-27.58, -48.49]} zoom={zoom} scrollWheelZoom style={{ height, width: "100%" }} className="rounded-3xl">
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {listings.map((l) => {
         const active = l.slug === activeSlug;
