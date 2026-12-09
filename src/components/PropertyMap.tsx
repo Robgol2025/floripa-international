@@ -4,17 +4,17 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
 import { useRouter } from "next/navigation";
-import { fmtShort, type Listing } from "@/lib/format";
+import { fmtShort, unitShort, type Listing } from "@/lib/format";
 
 export default function PropertyMap({
-  listings, activeSlug, onHover, height = "100%", zoom = 11, center,
+  listings, activeSlug, onHover, height = "100%", zoom = 11, center, rounded = true,
 }: {
   listings: Listing[]; activeSlug?: string | null; onHover?: (slug: string | null) => void;
-  height?: string; zoom?: number; center?: [number, number];
+  height?: string; zoom?: number; center?: [number, number]; rounded?: boolean;
 }) {
   const router = useRouter();
   return (
-    <MapContainer center={center ?? [-27.58, -48.49]} zoom={zoom} scrollWheelZoom style={{ height, width: "100%" }} className="rounded-3xl">
+    <MapContainer center={center ?? [-27.58, -48.49]} zoom={zoom} scrollWheelZoom style={{ height, width: "100%" }} className={rounded ? "rounded-3xl" : ""}>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -23,7 +23,8 @@ export default function PropertyMap({
         const active = l.slug === activeSlug;
         const icon = L.divIcon({
           className: "",
-          html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2);background:${active ? "#0f5c63" : "#fff"};color:${active ? "#fff" : "#14181c"}">${fmtShort(l.priceBRL)}${l.priceUnit ? "/" + l.priceUnit.slice(0, 2) : ""}</div>`,
+          iconSize: [0, 0],
+          html: `<div style="display:inline-block;transform:translate(-50%,-100%) scale(${active ? 1.12 : 1});transition:transform .15s;white-space:nowrap;padding:3px 8px;border-radius:6px;font:700 12px Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);background:${active ? "#14181c" : "#0f5c63"};color:#fff;position:relative">${fmtShort(l.priceBRL)}${l.priceUnit ? "/" + unitShort(l.priceUnit) : ""}<span style="position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:${active ? "#14181c" : "#0f5c63"}"></span></div>`,
         });
         return (
           <Marker

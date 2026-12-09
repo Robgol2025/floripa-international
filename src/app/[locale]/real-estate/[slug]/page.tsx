@@ -1,8 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MiniMap from "@/components/MiniMap";
-import { fmtBRL, getListing, getListings } from "@/lib/listings";
+import PropertyCard from "@/components/PropertyCard";
+import SafeImage from "@/components/SafeImage";
+import SaveShare from "@/components/SaveShare";
+import TourCard from "@/components/TourCard";
+import { fmtBRL, fmtUSD, unitShort } from "@/lib/format";
+import { getListing, getListings } from "@/lib/listings";
 
 export async function generateStaticParams() {
   return (await getListings()).map((l) => ({ locale: "en", slug: l.slug }));
@@ -15,59 +19,196 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP ?? "";
 
+const seasonIncluded = [
+  "Airport or private jet pickup with a bilingual driver",
+  "House stocked before you arrive, local SIM card ready",
+  "Cleaning three times a week, hotel-grade linen",
+  "Maintenance answered within 24 hours",
+  "A concierge on WhatsApp for schools, doctors, restaurants and boats",
+];
+
 export default async function ListingPage({ params }: { params: Promise<{ slug: string }> }) {
-  const l = await getListing((await params).slug);
+  const { slug } = await params;
+  const all = await getListings();
+  const l = all.find((x) => x.slug === slug);
   if (!l) notFound();
+  const season = l.type === "season";
+  const unit = l.priceUnit ? `/${unitShort(l.priceUnit)}` : "";
   const msg = encodeURIComponent(`Hi! I'm interested in "${l.title}" (${l.neighborhood}) on Floripa International.`);
   const contact = whatsapp ? `https://wa.me/${whatsapp}?text=${msg}` : "/en/concierge";
-  const usd = l.priceBRL / 5.5; // approximate, replaced by live exchange rate later
+  const photos = [...l.images, ...l.images].slice(0, 5);
+  const similar = all.filter((x) => x.slug !== l.slug && x.type === l.type).slice(0, 3);
+
+  const tiles = [
+    { k: "Type", v: l.homeType ?? "Home" },
+    l.yearBuilt && { k: "Built in", v: String(l.yearBuilt) },
+    l.lotM2 && { k: "Lot", v: `${l.lotM2.toLocaleString("en-US")} m²` },
+    !season && { k: "Price/m²", v: fmtBRL(Math.round(l.priceBRL / l.areaM2)) },
+    l.condoFeeBRL && { k: "Condo fee", v: `${fmtBRL(l.condoFeeBRL)}/mo` },
+    l.minStay && { k: "Minimum stay", v: l.minStay },
+    l.parking && { k: "Parking", v: `${l.parking} spaces` },
+    l.view && { k: "View", v: l.view },
+  ].filter(Boolean) as { k: string; v: string }[];
+
+  const groups = [
+    { title: "Interior", rows: [["Bedrooms", l.beds], ["Suites", Math.max(1, l.beds - 1)], ["Bathrooms", l.baths], ["Living area", `${l.areaM2} m²`]] },
+    { title: "Property", rows: [["Home type", l.homeType ?? "Home"], ["Lot size", l.lotM2 ? `${l.lotM2} m²` : "Not applicable"], ["Year built", l.yearBuilt ?? "On request"], ["Parking", l.parking ? `${l.parking} spaces` : "On request"]] },
+    {
+      title: season ? "Stay" : "Costs",
+      rows: season
+        ? [["Price", `${fmtBRL(l.priceBRL)}${unit}`], ["Minimum stay", l.minStay ?? "3 months"], ["Deposit", "30% to book"], ["Concierge", "Included"]]
+        : [["Price", fmtBRL(l.priceBRL)], ["Property tax (IPTU)", l.iptuBRL ? `${fmtBRL(l.iptuBRL)}/yr` : "On request"], ["Condo fee", l.condoFeeBRL ? `${fmtBRL(l.condoFeeBRL)}/mo` : "None"], ["Days on Floripa International", l.daysListed ?? 0]],
+    },
+  ];
 
   return (
-    <article className="mx-auto max-w-7xl px-6 pb-24 pt-32">
-      <Link href="/en/real-estate" className="text-sm text-stone hover:text-ink">← All homes</Link>
-      <div className="mt-6 grid gap-3 md:grid-cols-[2fr_1fr]">
-        <div className="relative h-[28rem] overflow-hidden rounded-3xl">
-          <Image src={l.images[0]} alt={l.title} fill priority className="object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
+    <article className="mx-auto max-w-[1280px] px-4 pb-24 pt-24 md:px-6">
+      <div className="flex items-center justify-between">
+        <Link href="/en/real-estate" className="text-sm font-semibold text-lagoon hover:underline">← Back to search</Link>
+        <SaveShare />
+      </div>
+
+      {/* Photo collage */}
+      <div className="relative mt-3 grid h-[300px] gap-1.5 overflow-hidden rounded-xl md:h-[460px] md:grid-cols-[1.4fr_1fr]">
+        <div className="relative">
+          <SafeImage src={photos[0]} alt={l.title} fill priority className="object-cover" sizes="(min-width: 768px) 60vw, 100vw" />
         </div>
-        <div className="grid gap-3">
-          {(l.images.slice(1, 3).length ? l.images.slice(1, 3) : [l.images[0]]).map((src, i) => (
-            <div key={i} className="relative h-[13.75rem] overflow-hidden rounded-3xl">
-              <Image src={src} alt="" fill className="object-cover" sizes="33vw" />
+        <div className="hidden grid-cols-2 grid-rows-2 gap-1.5 md:grid">
+          {photos.slice(1, 5).map((src, i) => (
+            <div key={i} className="relative">
+              <SafeImage src={src} alt="" fill className="object-cover" sizes="20vw" />
             </div>
           ))}
         </div>
+        <div className="absolute bottom-4 right-4 flex gap-2">
+          {l.badges?.includes("Drone video") && <a href="#drone" className="rounded-lg bg-white px-3 py-2 text-sm font-semibold shadow">▶ Drone video</a>}
+          {l.badges?.includes("3D tour") && <span className="rounded-lg bg-white px-3 py-2 text-sm font-semibold shadow">3D tour</span>}
+          <span className="rounded-lg bg-white px-3 py-2 text-sm font-semibold shadow">See all photos</span>
+        </div>
       </div>
 
-      <div className="mt-10 grid gap-12 md:grid-cols-[2fr_1fr]">
-        <div>
-          <p className="text-xs uppercase tracking-widest text-stone">
-            {l.neighborhood} · {l.type === "sale" ? "For sale" : "Seasonal rental"}{l.isSample ? " · Sample listing" : ""}
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
+        <div className="min-w-0">
+          {/* Price and headline facts */}
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-3xl font-bold tracking-tight md:text-4xl">{fmtBRL(l.priceBRL)}<span className="text-lg">{unit}</span></p>
+              <p className="text-sm text-stone">≈ {fmtUSD(l.priceBRL)}{unit} · approximate exchange rate</p>
+              <p className="mt-2 text-base">{l.street ? `${l.street}, ` : ""}{l.neighborhood}, Florianópolis, SC</p>
+            </div>
+            <div className="flex gap-6 text-center">
+              {[[l.beds, "beds"], [l.baths, "baths"], [l.areaM2.toLocaleString("en-US"), "m²"]].map(([n, u]) => (
+                <div key={u}><p className="text-2xl font-bold">{n}</p><p className="text-sm text-stone">{u}</p></div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-3 flex items-center gap-2 text-sm">
+            <span className={`inline-block h-2.5 w-2.5 rounded-full ${season ? "bg-[#7a5cff]" : "bg-[#d93025]"}`} />
+            <b>{season ? "Season rent, 3-month stays" : "For sale"}</b>
+            {l.isSample && <span className="rounded bg-sand px-2 py-0.5 text-xs text-stone">Sample listing</span>}
           </p>
-          <h1 className="mt-2 font-display text-5xl">{l.title}</h1>
-          <p className="mt-6 text-lg leading-relaxed text-ink/80">{l.summary}</p>
-          <dl className="mt-8 grid grid-cols-3 gap-6 border-y border-ink/10 py-6">
-            <div><dt className="text-xs uppercase tracking-widest text-stone">Bedrooms</dt><dd className="font-display text-3xl">{l.beds}</dd></div>
-            <div><dt className="text-xs uppercase tracking-widest text-stone">Bathrooms</dt><dd className="font-display text-3xl">{l.baths}</dd></div>
-            <div><dt className="text-xs uppercase tracking-widest text-stone">Area</dt><dd className="font-display text-3xl">{l.areaM2} m²</dd></div>
-          </dl>
-          {l.tags.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {l.tags.map((t) => <li key={t} className="rounded-full bg-white px-4 py-2 text-sm">{t}</li>)}
+
+          {/* Fact tiles */}
+          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {tiles.map((t) => (
+              <div key={t.k} className="rounded-lg bg-sand px-3 py-3">
+                <p className="text-xs text-stone">{t.k}</p>
+                <p className="text-sm font-semibold">{t.v}</p>
+              </div>
+            ))}
+          </div>
+
+          <section className="mt-10 border-t border-ink/10 pt-8">
+            <h2 className="text-xl font-bold">What&apos;s special</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {l.tags.map((t) => <li key={t} className="rounded-md bg-lagoon-light px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-lagoon">{t}</li>)}
             </ul>
+            <p className="mt-4 leading-relaxed text-ink/85">{l.summary}</p>
+            <p className="mt-3 leading-relaxed text-ink/85">
+              {season
+                ? "Booked as one stay of three months or more, for one family only. The house is inspected before you arrive and our concierge looks after everything while you are here."
+                : "Shown by appointment with Felipe Reis, in person or by live video from anywhere in the world. Full documentation, floor plans and drone footage are sent on request."}
+            </p>
+          </section>
+
+          {/* Drone video placeholder */}
+          <section id="drone" className="mt-10 border-t border-ink/10 pt-8">
+            <h2 className="text-xl font-bold">Aerial video and walkthrough</h2>
+            <div className="relative mt-4 aspect-video overflow-hidden rounded-xl bg-ink">
+              <SafeImage src={photos[0]} alt="" fill className="object-cover opacity-50" sizes="(min-width: 1024px) 800px, 100vw" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-2xl text-ink">▶</span>
+                <p className="mt-3 text-sm font-semibold">Drone video and narrated walkthrough</p>
+                <p className="text-xs opacity-80">Filmed by our own drone team</p>
+              </div>
+            </div>
+          </section>
+
+          {season && (
+            <section className="mt-10 border-t border-ink/10 pt-8">
+              <h2 className="text-xl font-bold">Concierge included</h2>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {seasonIncluded.map((s) => <li key={s} className="flex gap-2 text-sm"><span className="text-lagoon">✓</span>{s}</li>)}
+              </ul>
+            </section>
           )}
-          <div className="mt-10 h-80"><MiniMap listing={l} /></div>
+
+          <section className="mt-10 border-t border-ink/10 pt-8">
+            <h2 className="text-xl font-bold">Facts &amp; features</h2>
+            <div className="mt-4 grid gap-6 sm:grid-cols-3">
+              {groups.map((g) => (
+                <div key={g.title}>
+                  <h3 className="text-sm font-bold uppercase tracking-wide text-stone">{g.title}</h3>
+                  <dl className="mt-2 space-y-1.5 text-sm">
+                    {g.rows.map(([k, v]) => (
+                      <div key={String(k)} className="flex justify-between gap-3 border-b border-ink/5 pb-1.5">
+                        <dt className="text-stone">{k}</dt><dd className="text-right font-semibold">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {l.distances && (
+            <section className="mt-10 border-t border-ink/10 pt-8">
+              <h2 className="text-xl font-bold">Getting around</h2>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {l.distances.map((d) => (
+                  <div key={d.label} className="rounded-lg border border-ink/10 p-3">
+                    <p className="text-xs text-stone">{d.label}</p>
+                    <p className="text-sm font-semibold">{d.value}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="mt-10 border-t border-ink/10 pt-8">
+            <h2 className="text-xl font-bold">Location</h2>
+            <p className="mt-1 text-sm text-stone">Approximate location. The exact address is shared after your first conversation with Felipe.</p>
+            <div className="mt-4 h-80 overflow-hidden rounded-xl"><MiniMap listing={l} /></div>
+          </section>
+
+          {similar.length > 0 && (
+            <section className="mt-10 border-t border-ink/10 pt-8">
+              <h2 className="text-xl font-bold">Similar homes</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                {similar.map((s) => <PropertyCard key={s.slug} l={s} />)}
+              </div>
+            </section>
+          )}
         </div>
 
-        <aside className="h-fit rounded-3xl bg-white p-8 shadow-sm md:sticky md:top-6">
-          <p className="font-display text-4xl">{fmtBRL(l.priceBRL)}{l.priceUnit ? <span className="text-lg text-stone"> / {l.priceUnit}</span> : null}</p>
-          <p className="mt-1 text-sm text-stone">≈ US$ {Math.round(usd).toLocaleString("en-US")}{l.priceUnit ? ` / ${l.priceUnit}` : ""}</p>
-          <a href={contact} className="mt-8 block rounded-full bg-lagoon px-6 py-3 text-center text-sm font-medium text-white hover:bg-ink">
-            {l.type === "sale" ? "Schedule a visit" : "Check availability"}
-          </a>
-          <a href={contact} className="mt-3 block rounded-full border border-ink/20 px-6 py-3 text-center text-sm hover:bg-sand">
-            Request a live video tour
-          </a>
-          <p className="mt-6 text-xs text-stone">Listed by Felipe Reis, Floripa International. We reply within hours, in English or Spanish.</p>
+        <aside className="lg:sticky lg:top-6 lg:h-fit">
+          <TourCard contact={contact} season={season} />
+          <div className="mt-4 rounded-xl border border-ink/10 bg-sand p-4">
+            <p className="text-[10px] uppercase tracking-widest text-stone">Sponsored</p>
+            <p className="mt-1 text-sm font-semibold">Moving from abroad?</p>
+            <p className="text-xs text-stone">Our partner immigration lawyer guides residency step by step, in English.</p>
+            <Link href="/en/relocation" className="mt-2 inline-block text-xs font-semibold text-lagoon hover:underline">See the visa guide →</Link>
+          </div>
         </aside>
       </div>
     </article>
