@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import { images, homes } from "@/lib/images";
+import { images, lifestyle } from "@/lib/images";
 
 // Practical guides live as Markdown in /content/guides (EN drafts, front matter on top).
 export type Guide = {
@@ -20,14 +20,14 @@ const dir = path.join(process.cwd(), "content", "guides");
 
 // Robson's order (2026-12-09): six main guides, three supporting ones.
 const meta: Record<string, { short: string; image: string; order: number; main: boolean }> = {
-  "visa-and-residency": { short: "Visa and residency", image: images.cityAerial, order: 1, main: true },
-  "banking-pix": { short: "Banking and Pix", image: images.cityWater, order: 2, main: true },
-  schools: { short: "International schools", image: homes.gardenHouse, order: 3, main: true },
+  "visa-and-residency": { short: "Visa and residency", image: lifestyle.passport, order: 1, main: true },
+  "banking-pix": { short: "Banking and Pix", image: lifestyle.payment, order: 2, main: true },
+  schools: { short: "International schools", image: lifestyle.classroom, order: 3, main: true },
   "getting-around": { short: "Getting around", image: images.bridge, order: 4, main: true },
-  car: { short: "Getting a car", image: images.beachFromHill, order: 5, main: true },
-  "company-coworking": { short: "Opening a company", image: images.harbor, order: 6, main: true },
+  car: { short: "Getting a car", image: lifestyle.carCoast, order: 5, main: true },
+  "company-coworking": { short: "Opening a company", image: lifestyle.coworking, order: 6, main: true },
   cpf: { short: "Your CPF", image: images.cityWater, order: 7, main: false },
-  health: { short: "Health", image: homes.livingBright, order: 8, main: false },
+  health: { short: "Health", image: lifestyle.doctor, order: 8, main: false },
   "phone-internet": { short: "Phone and internet", image: images.boatsIsland, order: 9, main: false },
 };
 

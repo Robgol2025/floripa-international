@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { images, homes, lifestyle } from "@/lib/images";
+import { images, lifestyle } from "@/lib/images";
 import { whatsappHref } from "@/lib/site";
 
 export const metadata = {
@@ -18,17 +18,17 @@ const fruits = [
 ];
 
 const mindBody = [
-  { t: "Yoga at sunrise", d: "Private classes at home, on the beach or on the Campeche dunes as the sun comes up.", img: images.beachSwim },
-  { t: "Meditation and breath", d: "One to one or for the family, in your language.", img: images.rock },
-  { t: "Massage and physio at home", d: "Verified therapists, booked by the concierge, at your door.", img: homes.livingWarm },
+  { t: "Yoga at sunrise", d: "Private classes at home, on the beach or on the Campeche dunes as the sun comes up.", img: lifestyle.yogaSunset },
+  { t: "Meditation and breath", d: "One to one or for the family, in your language.", img: lifestyle.meditationBeach },
+  { t: "Massage and physio at home", d: "Verified therapists, booked by the concierge, at your door.", img: lifestyle.massage },
   { t: "Tennis and personal training", d: "Private tennis and connected training, on your court or at the island's clubs.", img: lifestyle.tennis },
-  { t: "Therapy in English", d: "English-speaking psychologists and psychiatrists, online or in person.", img: homes.livingBright },
+  { t: "Therapy in English", d: "English-speaking psychologists and psychiatrists, online or in person.", img: lifestyle.therapy },
 ];
 
 const packages = [
-  { t: "Arrival health check-in", p: "from US$ 450", d: "A video consultation in English, your history in one record, a session with our nutritionist and a morning at the market." },
-  { t: "Wellness plan", p: "from US$ 290 / month", d: "A monthly consultation, a doctor on WhatsApp for questions, a monthly nutrition review and private yoga or meditation classes. Included in the Concierge plan.", featured: true },
-  { t: "Seven-day reset", p: "from US$ 3,500", d: "Check-up with home lab tests, nutrition, sunrise yoga, massage, the market and oysters, and a session with a therapist." },
+  { t: "Arrival health check-in", img: lifestyle.fish, p: "from US$ 450", d: "A video consultation in English, your history in one record, a session with our nutritionist and a morning at the market." },
+  { t: "Wellness plan", img: lifestyle.yogaBeach, p: "from US$ 290 / month", d: "A monthly consultation, a doctor on WhatsApp for questions, a monthly nutrition review and private yoga or meditation classes. Included in the Concierge plan.", featured: true },
+  { t: "Seven-day reset", img: lifestyle.meditationCliff, p: "from US$ 3,500", d: "Check-up with home lab tests, nutrition, sunrise yoga, massage, the market and oysters, and a session with a therapist." },
 ];
 
 export default function WellnessPage() {
@@ -55,7 +55,7 @@ export default function WellnessPage() {
       <section className="wrap py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-md">
-            <Image src={homes.livingBright} alt="" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <Image src={lifestyle.doctor} alt="A doctor in consultation with a patient" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
           <div>
             <p className="eyebrow mb-3">Your doctor, in English</p>
@@ -106,13 +106,17 @@ export default function WellnessPage() {
         </div>
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <div className="relative min-h-[360px] overflow-hidden rounded-md">
-            <Image src={images.harbor} alt="Fishing boats on the island" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Image src={lifestyle.oysters} alt="Fresh oysters on ice" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
             <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(10,46,79,.85))] p-6 text-sand">
               <p className="font-display text-[28px]">Oysters, shrimp and the tainha season</p>
               <p className="text-sm text-mist-blue">Ribeirão da Ilha oysters, Lagoa shrimp, and mullet in the autumn. A fish class at home with a partner chef.</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="relative col-span-2 min-h-[220px] overflow-hidden rounded-md sm:col-span-3">
+              <Image src={lifestyle.fruits} alt="Tropical fruit at a market stall" fill className="object-cover" sizes="(min-width: 1024px) 55vw, 100vw" />
+              <span className="tag absolute left-4 top-4 !border-sand bg-sand/90">A morning at the market with our nutritionist</span>
+            </div>
             {fruits.map((f) => (
               <div key={f.n} className="rounded-md bg-mist p-5">
                 <p className="font-display text-2xl">{f.n}</p>
@@ -163,7 +167,10 @@ export default function WellnessPage() {
         <h2 className="font-display mb-10 text-4xl leading-[1.05] md:text-[52px]">Start where it fits</h2>
         <div className="grid gap-6 lg:grid-cols-3">
           {packages.map((p) => (
-            <div key={p.t} className={`flex flex-col gap-3 rounded-lg p-8 ${p.featured ? "bg-blue text-sand" : "border border-line"}`}>
+            <div key={p.t} className={`flex flex-col gap-3 overflow-hidden rounded-lg p-8 pt-0 ${p.featured ? "bg-blue text-sand" : "border border-line"}`}>
+              <div className="relative -mx-8 mb-3 aspect-[16/9]">
+                <Image src={p.img} alt="" fill className="object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
+              </div>
               {p.featured && <span className="tag self-start !border-green-light !text-green-light">Most chosen</span>}
               <h3 className="font-display text-[34px] leading-tight">{p.t}</h3>
               <p className={`text-[15px] ${p.featured ? "text-green-light" : "text-green-dark"}`}>{p.p}</p>
