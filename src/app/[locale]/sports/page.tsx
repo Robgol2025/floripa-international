@@ -165,9 +165,9 @@ export default function SportsPage() {
             <table className="w-full min-w-[760px] border-collapse text-sm">
               <thead>
                 <tr>
-                  <th className="w-[220px] py-2 text-left font-medium text-mist-blue">Sport</th>
+                  <th className="w-[220px] py-2 text-left font-semibold text-mist-blue">Sport</th>
                   {months.map((m, i) => (
-                    <th key={i} className="py-2 text-center font-medium text-mist-blue" title={monthNames[i]}>{m}</th>
+                    <th key={i} className="py-2 text-center font-semibold text-mist-blue" title={monthNames[i]}>{m}</th>
                   ))}
                 </tr>
               </thead>

@@ -72,7 +72,7 @@ export default async function Home() {
                 <option>Near bilingual school</option>
               </select>
             </label>
-            <button className="min-h-[72px] flex-[1_0_auto] bg-green px-9 text-[15px] font-medium text-ink hover:bg-green-light md:flex-none">Search</button>
+            <button className="min-h-[72px] flex-[1_0_auto] bg-green px-9 text-[15px] font-semibold text-ink hover:bg-green-light md:flex-none">Search</button>
           </form>
         </div>
       </section>
@@ -103,9 +103,9 @@ export default async function Home() {
               </p>
               <h3 className="font-display my-1.5 text-[28px] leading-tight group-hover:text-blue">{l.title}</h3>
               <p className="text-sm text-stone">{l.beds} suites · {l.areaM2} m² · {l.tags.slice(1, 3).join(" · ")}</p>
-              <p className="mt-2.5 text-lg font-medium">
+              <p className="mt-2.5 text-lg font-semibold">
                 {fmtBRL(l.priceBRL)}{l.priceUnit ? ` / ${l.priceUnit}` : ""}{" "}
-                <span className="text-[13px] font-normal text-stone">≈ {fmtUSD(l.priceBRL)}</span>
+                <span className="text-[13px] font-medium text-stone">≈ {fmtUSD(l.priceBRL)}</span>
               </p>
             </Link>
           ))}
@@ -125,7 +125,7 @@ export default async function Home() {
               Lessons at your home court or the island&apos;s best clubs, training plans connected to your watch, in English or Portuguese.
               One partner per page, chosen from verified providers, always labelled.
             </p>
-            <Link href="/en/concierge#request" className="text-sm font-medium hover:text-green-dark">Book a session →</Link>
+            <Link href="/en/concierge#request" className="text-sm font-semibold hover:text-green-dark">Book a session →</Link>
           </div>
         </div>
       </section>

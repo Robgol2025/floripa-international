@@ -210,7 +210,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             <div>
               <p className="font-semibold">Felipe Reis</p>
               <p className="text-[13px] text-stone">Your agent · EN, PT</p>
-              <a href={contact} className="text-[13px] font-medium text-blue hover:text-green-dark">WhatsApp →</a>
+              <a href={contact} className="text-[13px] font-semibold text-blue hover:text-green-dark">WhatsApp →</a>
             </div>
           </div>
           <TourCard contact={contact} season={season} />
