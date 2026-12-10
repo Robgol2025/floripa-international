@@ -69,7 +69,7 @@ export default function SportsPage() {
           <section key={s.slug} id={s.slug} className="scroll-mt-24">
             <div className="wrap">
               <div className={`grid overflow-hidden rounded-md lg:grid-cols-2 ${i % 2 ? "bg-mist" : "bg-sky"}`}>
-                <div className={`relative min-h-[340px] lg:min-h-[560px] ${i % 2 ? "lg:order-2" : ""}`}>
+                <div className={`relative min-h-[340px] bg-blue-mid lg:min-h-[560px] ${i % 2 ? "lg:order-2" : ""}`}>
                   <Image src={s.img} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
                   <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(10,46,79,.75))] p-6 text-sand">
                     <p className="font-display text-[22px] leading-snug md:text-[26px]">{s.line}</p>
