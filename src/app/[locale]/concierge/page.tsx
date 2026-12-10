@@ -17,15 +17,15 @@ const steps = [
 ];
 
 const services = [
-  { t: "Arrival", d: "Airport or private terminal pickup, phone chip, a house ready with groceries, a one-day tour of the south.", img: images.cityAerial },
-  { t: "Health", d: "Doctors, paediatricians and dentists on your Brazilian or international plan, with someone who goes with you and translates.", img: homes.livingBright },
-  { t: "Home", d: "Groceries, cleaning, laundry, garden and pool, repairs, and the house looked after while you are away.", img: homes.poolDeck },
-  { t: "Car & drivers", d: "Buy, rent or subscribe to a car, and executive drivers whenever you need one.", img: images.bridge },
-  { t: "Family", d: "Bilingual schools and nannies, kids' activities, Portuguese lessons for the whole family.", img: homes.gardenHouse },
-  { t: "Money", d: "CPF, bank account, Pix, exchange and an accountant who works with foreigners.", img: images.cityWater },
-  { t: "Training & wellness", d: "Private tennis and connected training, yoga, pilates, massage and physio at home.", img: lifestyle.tennis },
-  { t: "The sea", d: "Surf, kite, wing and sailing lessons, and boats on the Lagoa.", img: images.harbor, sponsor: "Surf sponsorship available" },
-  { t: "Dining & evenings", d: "Tables at the right restaurants, private chefs at home, events and tickets.", img: homes.kitchen },
+  { t: "Arrival", d: "Airport or private terminal pickup, phone chip, a house ready with groceries, a one-day tour of the south.", img: lifestyle.jet },
+  { t: "Health", d: "Doctors, paediatricians and dentists on your Brazilian or international plan, with someone who goes with you and translates.", img: lifestyle.doctor },
+  { t: "Home", d: "Groceries, cleaning, laundry, garden and pool, repairs, and the house looked after while you are away.", img: lifestyle.cleaning },
+  { t: "Car & drivers", d: "Buy, rent or subscribe to a car, and executive drivers whenever you need one.", img: lifestyle.driver },
+  { t: "Family", d: "Bilingual schools and nannies, kids' activities, Portuguese lessons for the whole family.", img: lifestyle.familyBeach },
+  { t: "Money", d: "CPF, bank account, Pix, exchange and an accountant who works with foreigners.", img: lifestyle.payment },
+  { t: "Training & wellness", d: "Private tennis and connected training, yoga, pilates, massage and physio at home.", img: lifestyle.trainer },
+  { t: "The sea", d: "Surf, kite, wing and sailing lessons, and boats on the Lagoa.", img: lifestyle.surf, sponsor: "Surf sponsorship available" },
+  { t: "Dining & evenings", d: "Tables at the right restaurants, private chefs at home, events and tickets.", img: lifestyle.chef },
 ];
 
 const onYourSide = [
@@ -122,7 +122,7 @@ export default function ConciergePage() {
               We have lived abroad for seventeen years and we know these moments. That is what the concierge is for.
             </p>
             <div className="relative aspect-[4/3] overflow-hidden rounded-md">
-              <Image src={homes.livingWarm} alt="" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Image src={lifestyle.therapy} alt="Two people talking something through together" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -241,7 +241,7 @@ export default function ConciergePage() {
             </div>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            {[images.harbor, homes.livingWarm, images.beachSwim].map((src, i) => (
+            {[lifestyle.surf, lifestyle.massage, lifestyle.yogaSunset].map((src, i) => (
               <div key={src} className={`relative aspect-[3/4] overflow-hidden rounded ${i === 1 ? "mt-8" : ""}`}>
                 <Image src={src} alt="" fill className="object-cover" sizes="20vw" />
                 <span className="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-[11px] text-sand">▶ Intro</span>

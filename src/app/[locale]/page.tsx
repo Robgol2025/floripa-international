@@ -20,10 +20,10 @@ const neighbourhoods = [
 const categories = ["Drivers", "Massage & yoga", "Personal training", "Surf, kite & sailing", "Private chef", "Bilingual nannies", "Cleaning", "Portuguese tutors"];
 
 const providerCards = [
-  { title: "Executive drivers", text: "Airport and private terminal pickups, a driver on call for the season.", image: images.bridge },
-  { title: "Wellness at home", text: "Massage, yoga, pilates and physio, in your language.", image: homes.livingWarm },
-  { title: "On the water", text: "Surf, kite, wing and sailing coaches, boats on the Lagoa.", image: images.harbor },
-  { title: "Home and family", text: "Bilingual nannies, cleaning, laundry and private chefs.", image: homes.kitchen },
+  { title: "Executive drivers", text: "Airport and private terminal pickups, a driver on call for the season.", image: lifestyle.driver },
+  { title: "Wellness at home", text: "Massage, yoga, pilates and physio, in your language.", image: lifestyle.massage },
+  { title: "On the water", text: "Surf, kite, wing and sailing coaches, boats on the Lagoa.", image: lifestyle.sailing },
+  { title: "Home and family", text: "Bilingual nannies, cleaning, laundry and private chefs.", image: lifestyle.chef },
 ];
 
 const events = [
