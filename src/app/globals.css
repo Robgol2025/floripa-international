@@ -6,7 +6,7 @@
   --color-ink: #0a2e4f;         /* text navy */
   --color-lagoon: #0f4c81;      /* Classic Blue */
   --color-lagoon-light: #dce8f2;
-  --color-stone: #4a5a6e;       /* muted text */
+  --color-stone: #33475c;       /* muted text */
   --color-blue: #0f4c81;
   --color-blue-mid: #1a5a93;
   --color-blue-soft: #2a6aa3;
@@ -26,13 +26,17 @@ body {
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.6;
 }
+strong, b { font-weight: 700; }
 @layer components {
-.font-display { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em; }
-.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-green-dark); font-weight: 500; }
-.tag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--color-green-dark); color: var(--color-green-dark); border-radius: 2px; }
+.font-display { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.005em; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-green-dark); font-weight: 700; }
+.tag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--color-green-dark); color: var(--color-green-dark); border-radius: 2px; font-weight: 600; }
 .tag-blue { border-color: var(--color-ink); color: var(--color-ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 1px solid var(--color-ink); transition: background .2s, color .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid var(--color-ink); transition: background .2s, color .2s; }
 .btn:hover { background: var(--color-ink); color: var(--color-sand); }
 .btn-blue { background: var(--color-blue); color: var(--color-sand); border-color: var(--color-blue); }
 .btn-blue:hover { background: var(--color-ink); }
@@ -47,8 +51,8 @@ body {
 /* Guide articles */
 .prose-guide { font-size: 17px; line-height: 1.7; color: var(--color-ink); }
 .prose-guide h1 { display: none; }
-.prose-guide h2 { font-family: var(--font-serif); font-weight: 500; font-size: 36px; line-height: 1.1; margin: 48px 0 16px; }
-.prose-guide h3 { font-weight: 600; font-size: 18px; margin: 32px 0 8px; }
+.prose-guide h2 { font-family: var(--font-serif); font-weight: 600; font-size: 36px; line-height: 1.1; margin: 48px 0 16px; }
+.prose-guide h3 { font-weight: 700; font-size: 18px; margin: 32px 0 8px; }
 .prose-guide p, .prose-guide ul, .prose-guide ol, .prose-guide table { margin: 0 0 18px; }
 .prose-guide ul { list-style: disc; padding-left: 22px; }
 .prose-guide ol { list-style: decimal; padding-left: 22px; }
@@ -61,13 +65,13 @@ body {
 .prose-guide th, .prose-guide td { border-bottom: 1px solid var(--color-line); padding: 10px 8px; text-align: left; vertical-align: top; }
 .prose-guide th { font-weight: 600; }
 .prose-guide code { font-size: 14px; background: var(--color-sky); padding: 1px 5px; border-radius: 3px; }
-.prose-guide strong { font-weight: 600; }
+.prose-guide strong { font-weight: 700; }
 .prose-guide aside { border-radius: 6px; padding: 20px 24px; margin: 28px 0; }
 .prose-guide aside p { margin: 8px 0 0; }
 .prose-guide .fi-sponsor { background: var(--color-mist); }
 .prose-guide .fi-partner { background: var(--color-sky); }
 .prose-guide .fi-cta { background: var(--color-blue); color: var(--color-sand); }
-.prose-guide .fi-cta .fi-cta-title { font-family: var(--font-serif); font-size: 28px; margin: 0; }
+.prose-guide .fi-cta .fi-cta-title { font-family: var(--font-serif); font-weight: 600; font-size: 28px; margin: 0; }
 .prose-guide .fi-cta p { color: var(--color-mist-blue); }
 .prose-guide .fi-cta .btn { margin-top: 14px; text-decoration: none; color: var(--color-ink); }
 .prose-guide .fi-muted { font-size: 14px; color: var(--color-stone); }
