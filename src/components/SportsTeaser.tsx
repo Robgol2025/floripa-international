@@ -3,10 +3,10 @@ import Link from "next/link";
 import { sportImages } from "@/lib/sports";
 
 const tiles = [
-  { name: "Surf", text: "Campeche, Joaquina, Morro das Pedras", href: "/en/sports#surf", img: sportImages.surf },
+  { name: "Surf", text: "Campeche, Joaquina, Morro das Pedras", href: "/en/sports#surf", img: sportImages.islandSurfer },
   { name: "Kite & wing", text: "Flat water on the Lagoa, Sep to Mar", href: "/en/sports#kitesurf", img: sportImages.kite },
   { name: "Sailing & boats", text: "The North Bay and the Lagoa marinas", href: "/en/sports#sailing", img: sportImages.sailing },
-  { name: "Trails & bikes", text: "Lagoinha do Leste, Naufragados, Peri", href: "/en/sports#hiking", img: sportImages.hiking },
+  { name: "Trails & bikes", text: "Lagoinha do Leste, Naufragados, Peri", href: "/en/sports#hiking", img: sportImages.islandHilltop },
 ];
 
 /** Home page block linking to the Sports page. */

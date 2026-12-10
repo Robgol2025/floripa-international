@@ -24,8 +24,19 @@ export default function SportsPage() {
     <>
       {/* HERO */}
       <section className="relative h-[min(720px,86vh)] min-h-[560px] overflow-hidden bg-blue">
-        <Image src={sportImages.hero} alt="Kitesurfers over a turquoise lagoon, seen from above" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,46,79,.88)_0%,rgba(10,46,79,.35)_65%,rgba(10,46,79,.1)_100%)]" />
+        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-3">
+          {[
+            { src: sportImages.islandSurfer, alt: "Surfer in the air off a wave on the island", label: "Surf" },
+            { src: sportImages.hero, alt: "Kitesurfers over a turquoise lagoon, seen from above", label: "Kite" },
+            { src: sportImages.islandHilltop, alt: "A beach seen from a hilltop trail on the island", label: "Trails" },
+          ].map((h, i) => (
+            <div key={h.label} className={`relative ${i > 0 ? "hidden md:block" : ""}`}>
+              <Image src={h.src} alt={h.alt} fill priority className="object-cover" sizes="(min-width: 768px) 34vw, 100vw" />
+              <span className="absolute bottom-5 right-5 hidden text-[11px] uppercase tracking-[.2em] text-sand/90 md:block">{h.label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,46,79,.9)_0%,rgba(10,46,79,.45)_55%,rgba(10,46,79,.05)_100%)]" />
         <div className="wrap relative flex h-full flex-col justify-center text-sand">
           <p className="eyebrow mb-3 !text-green-light">Floripa International Sports &amp; Outdoors</p>
           <h1 className="font-display mb-5 max-w-[820px] text-5xl leading-[1.02] md:text-[80px]">An island made for playing outside.</h1>
@@ -63,17 +74,49 @@ export default function SportsPage() {
         </p>
       </section>
 
+      {/* THE ISLAND IN PICTURES */}
+      <section aria-label="The island in pictures" className="bg-ink py-4">
+        <div className="grid auto-rows-[180px] grid-cols-2 gap-1 md:auto-rows-[220px] md:grid-cols-4">
+          {[
+            { src: sportImages.islandSurfBeach, t: "Surf", cls: "md:col-span-2 md:row-span-2" },
+            { src: sportImages.islandTrailView, t: "Trails" },
+            { src: sportImages.kiteSunset, t: "Kite" },
+            { src: sportImages.islandDunes, t: "Dunes" },
+            { src: sportImages.islandCove, t: "Hidden coves" },
+            { src: sportImages.islandCliff, t: "Viewpoints", cls: "md:col-span-2" },
+            { src: sportImages.islandTurquoise, t: "Swim" },
+            { src: sportImages.islandDusk, t: "Golden hour" },
+          ].map((g) => (
+            <div key={g.t} className={`group relative overflow-hidden bg-blue-mid ${g.cls ?? ""}`}>
+              <Image src={g.src} alt={g.t} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width: 768px) 50vw, 50vw" />
+              <span className="absolute bottom-3 left-4 font-display text-2xl text-sand drop-shadow">{g.t}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SPORTS */}
       <div className="flex flex-col gap-6 pb-24">
         {sports.map((s, i) => (
           <section key={s.slug} id={s.slug} className="scroll-mt-24">
             <div className="wrap">
               <div className={`grid overflow-hidden rounded-md lg:grid-cols-2 ${i % 2 ? "bg-mist" : "bg-sky"}`}>
-                <div className={`relative min-h-[340px] bg-blue-mid lg:min-h-[560px] ${i % 2 ? "lg:order-2" : ""}`}>
-                  <Image src={s.img} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
-                  <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(10,46,79,.75))] p-6 text-sand">
-                    <p className="font-display text-[22px] leading-snug md:text-[26px]">{s.line}</p>
+                <div className={`flex flex-col ${i % 2 ? "lg:order-2" : ""}`}>
+                  <div className="relative min-h-[340px] flex-1 bg-blue-mid lg:min-h-[460px]">
+                    <Image src={s.img} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+                    <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(10,46,79,.75))] p-6 text-sand">
+                      <p className="font-display text-[22px] leading-snug md:text-[26px]">{s.line}</p>
+                    </div>
                   </div>
+                  {s.gallery && (
+                    <div className="grid grid-cols-3 gap-1 bg-sand pt-1">
+                      {s.gallery.map((g) => (
+                        <div key={g} className="relative aspect-[4/3] bg-blue-mid">
+                          <Image src={g} alt="" fill className="object-cover" sizes="(min-width: 1024px) 17vw, 33vw" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-col gap-5 p-8 md:p-12">
                   <div>

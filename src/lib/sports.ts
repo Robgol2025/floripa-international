@@ -25,6 +25,22 @@ export const sportImages = {
   training: u("photo-1608138278561-4b1ade407411"),
   boards: u("photo-1586996292898-71f4036c4e07"),
   boardsBeach: u("photo-1603041809369-5924edc8507c"),
+  // Florianópolis photos (from Unsplash searches tagged Florianópolis / Campeche)
+  islandSurfer: u("photo-1788543632028-5d66f2448589"),
+  islandSurfBeach: u("photo-1687783313981-8a016dc28ed4"),
+  islandWaves: u("photo-1706822065934-f0e058f25075"),
+  islandGreenWave: u("photo-1638644447679-60d208ae5875"),
+  islandHilltop: u("photo-1601826387819-231bf0c7d477"),
+  islandHikers: u("photo-1632061684058-ff0c4bd4040d"),
+  islandCliff: u("photo-1559006191-877075a16269"),
+  islandDunes: u("photo-1650217503628-138093352eb4"),
+  islandTrailView: u("photo-1643389028838-9110b1c69822"),
+  islandCove: u("photo-1705418260041-4df6b0c9354a"),
+  islandTurquoise: u("photo-1669759629223-1fbb4a7b903d"),
+  islandDusk: u("photo-1667323567051-1a04b9a23609"),
+  kiteSunset: u("photo-1627068477565-3a66d5f76d5e"),
+  kiteSun: u("photo-1519399224017-87a75eb50df9"),
+  kiteRiders: u("photo-1758052005560-b0cd06ea63c9"),
 };
 
 export type Sport = {
@@ -42,6 +58,7 @@ export type Sport = {
   gear: string;
   cta: string;
   partner: string; // sponsored slot label
+  gallery?: string[]; // extra photos shown under the main one
 };
 
 export const sports: Sport[] = [
@@ -49,8 +66,9 @@ export const sports: Sport[] = [
     slug: "surf",
     name: "Surf",
     line: "Twenty-odd breaks on one island, and the south has the best of them.",
-    img: sportImages.surf,
-    alt: "Surfer inside a blue wave",
+    img: sportImages.islandSurfer,
+    alt: "Surfer in the air off a wave on the island",
+    gallery: [sportImages.islandSurfBeach, sportImages.islandWaves, sportImages.islandGreenWave],
     intro:
       "Florianópolis is Brazil's surf capital in the south. The open east and south coast catches every swell from the Antarctic, so there is almost always a beach that works. We match the beach to your level and the day's swell, and send a coach who knows the sandbanks.",
     spots: [
@@ -75,6 +93,7 @@ export const sports: Sport[] = [
     line: "Flat water, steady north-east wind and a sunset session most afternoons.",
     img: sportImages.kite,
     alt: "Kitesurfer over turquoise water",
+    gallery: [sportImages.kiteSunset, sportImages.kiteSun, sportImages.kiteRiders],
     intro:
       "From September to March the north-east wind fills in almost every afternoon. The Lagoa da Conceição gives flat, warm water five minutes from the best homes in the south and east, and the ocean beaches are there when you want waves.",
     spots: [
@@ -157,8 +176,9 @@ export const sports: Sport[] = [
     slug: "hiking",
     name: "Hiking",
     line: "Trails to beaches you can only reach on foot.",
-    img: sportImages.hiking,
-    alt: "Hikers on a coastal trail above a beach",
+    img: sportImages.islandHikers,
+    alt: "Hikers on the rocks above the sea on the island",
+    gallery: [sportImages.islandHilltop, sportImages.islandCliff, sportImages.islandDunes],
     intro:
       "Almost half the island is protected land. The best beaches in the south are at the end of a trail, and a guide turns a walk into a story about the island: whales, fortresses, fishermen and the Ilha da Magia legends.",
     spots: [
