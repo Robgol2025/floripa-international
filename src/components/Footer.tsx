@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const cols = [
-  { title: "Explore", links: [["Real Estate", "/en/real-estate"], ["Seasonal rentals", "/en/real-estate?type=season"], ["Live Floripa", "/en#live"], ["Events", "/en/events"]] },
+  { title: "Explore", links: [["Real Estate", "/en/real-estate"], ["Seasonal rentals", "/en/real-estate?type=season"], ["Sports & outdoors", "/en/sports"], ["Live Floripa", "/en#live"], ["Events", "/en/events"]] },
   { title: "Services", links: [["Concierge", "/en/concierge"], ["Wellness", "/en/wellness"], ["Practical Guides", "/en/guides"], ["Verified Guide", "/en#guide"], ["Become a partner", "/en/partners"]] },
   { title: "Company", links: [["About us", "/en/about"], ["Business & tech", "/en/business"], ["WhatsApp concierge", "/en/concierge#request"]] },
 ];

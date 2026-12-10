@@ -2,6 +2,7 @@ export const nav = [
   { href: "/en/real-estate", label: "Real Estate" },
   { href: "/en/concierge", label: "Concierge" },
   { href: "/en/wellness", label: "Wellness" },
+  { href: "/en/sports", label: "Sports" },
   { href: "/en/guides", label: "Practical Guides" },
   { href: "/en#live", label: "Live Floripa" },
 ];

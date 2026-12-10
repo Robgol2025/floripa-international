@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloripaStrip, LiveFloripa } from "@/components/FloripaNow";
 import NewsletterForm from "@/components/NewsletterForm";
+import SportsTeaser from "@/components/SportsTeaser";
 import { images, homes, lifestyle } from "@/lib/images";
 import { getListings } from "@/lib/listings";
 import { fmtBRL, fmtUSD } from "@/lib/format";
@@ -183,6 +184,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <SportsTeaser />
 
       {/* VERIFIED GUIDE */}
       <section id="guide" className="scroll-mt-20 bg-sky py-24">
